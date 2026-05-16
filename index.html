@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>For My Love 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:#fdf6ee; --blush:#f0d0c8; --rose:#d4a0ac; --rose-deep:#b8788a;
+  --lavender:#c8bcd8; --lav-dim:#9880b0; --moonblue:#a8bcd8;
+  --midnight:#130e1e; --dusk:#201830; --dusk2:#2c2248;
+  --card:rgba(36,26,56,.72); --border:rgba(200,188,220,.13);
+  --text:#f0eaf8; --dim:#b8aac8; --faint:#6a607a;
+  --gold:#e8c98a; --r:16px; --rl:26px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--midnight);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.75;overflow-x:hidden;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* LOADING */
+#loading{position:fixed;inset:0;z-index:9999;background:var(--midnight);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s ease,visibility .9s ease}
+#loading.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-moon{font-size:52px;animation:ldmoon 3s ease-in-out infinite}
+@keyframes ldmoon{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.1)}}
+.ld-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--dim)}
+.ld-dots{display:flex;gap:8px}
+.ld-dots span{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:lddot 1.4s ease-in-out infinite}
+.ld-dots span:nth-child(2){animation-delay:.22s}
+.ld-dots span:nth-child(3){animation-delay:.44s}
+@keyframes lddot{0%,80%,100%{transform:scale(0);opacity:.3}40%{transform:scale(1);opacity:1}}
+
+/* CANVAS */
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:orbdrift 30s ease-in-out infinite alternate}
+.oa{width:420px;height:420px;background:#4a2a5e;opacity:.2;top:-120px;left:-120px;animation-duration:36s}
+.ob{width:320px;height:320px;background:#7a3a5e;opacity:.15;bottom:-60px;right:-80px;animation-duration:28s;animation-delay:-14s}
+.oc{width:240px;height:240px;background:#2a3a6e;opacity:.14;top:38%;left:15%;animation-duration:44s;animation-delay:-22s}
+.od{width:200px;height:200px;background:#b06070;opacity:.10;top:15%;right:5%;animation-duration:30s;animation-delay:-8s}
+@keyframes orbdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,22px) scale(1.08)}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* NAV DOTS */
+#navdots{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+.nd{width:6px;height:6px;border-radius:50%;background:var(--faint);cursor:pointer;transition:background .3s,transform .3s}
+.nd.on{background:var(--rose);transform:scale(1.6)}
+
+/* LAYOUT */
+.page{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 22px 120px}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 0 50px}
+.hero-moon{font-size:58px;margin-bottom:28px;display:block;animation:moonpulse 5s ease-in-out infinite}
+@keyframes moonpulse{0%,100%{filter:drop-shadow(0 0 10px #c8b0f099)}50%{filter:drop-shadow(0 0 24px #c8b0f0dd) drop-shadow(0 0 55px #8860c066)}}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,9vw,52px);font-weight:300;color:var(--cream);line-height:1.18;letter-spacing:.02em;margin-bottom:22px}
+.hero-sub{font-size:15px;color:var(--dim);line-height:2;max-width:290px;margin:0 auto 44px}
+.hero-scroll{font-size:11px;color:var(--faint);letter-spacing:.2em;text-transform:uppercase;animation:bob 2.6s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-scroll::after{content:'';width:1px;height:36px;background:linear-gradient(to bottom,var(--faint),transparent)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* SECTION */
+.sec{margin-top:80px}
+.sec-tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-tag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--dusk2),transparent)}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;font-style:italic;color:var(--rose);margin-bottom:8px;line-height:1.25}
+.sec-p{font-size:14px;color:var(--dim);margin-bottom:26px;line-height:1.9}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:24px 22px;margin-bottom:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .35s,transform .2s}
+.card-tap{cursor:pointer}
+.card-tap:active{transform:scale(.98)}
+
+/* DIVIDER */
+.div{height:1px;margin:72px 0;background:linear-gradient(to right,transparent,var(--dusk2) 30%,var(--dusk2) 70%,transparent)}
+
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,6,20,.97);overflow-y:auto;animation:ovin .35s ease}
+.ov.on{display:block}
+@keyframes ovin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.ov-in{max-width:480px;margin:0 auto;padding:32px 26px 80px}
+.ov-back{display:inline-flex;align-items:center;gap:8px;color:var(--faint);font-size:13px;margin-bottom:36px;padding:6px 0;letter-spacing:.04em;cursor:pointer}
+.ov-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:var(--rose);margin-bottom:28px;line-height:1.3}
+.ov-body{font-size:15.5px;color:var(--dim);line-height:2.05}
+.ov-body p{margin-bottom:18px}
+.ov-sign{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--gold);margin-top:36px}
+
+/* === 1. BREATHE === */
+.calm-list{display:flex;flex-direction:column;gap:12px}
+.calm-btn{width:100%;padding:20px 22px;border-radius:var(--rl);border:1px solid var(--border);background:var(--card);display:flex;align-items:center;gap:16px;text-align:left;backdrop-filter:blur(12px);transition:border-color .3s,transform .15s}
+.calm-btn:active{transform:scale(.97)}
+.calm-btn:hover{border-color:rgba(200,188,220,.3)}
+.cb-ico{font-size:26px;flex-shrink:0}
+.cb-wrap{display:flex;flex-direction:column;gap:3px}
+.cb-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--cream)}
+.cb-sub{font-size:12px;color:var(--faint)}
+
+.bov{display:none;position:fixed;inset:0;z-index:600;background:rgba(8,4,18,.97);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 28px}
+.bov.on{display:flex;animation:ovin .4s ease}
+.bov-close{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);font-size:18px;color:var(--faint);display:flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s}
+.bov-close:hover{color:var(--dim)}
+.bov-mode{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--lav-dim);letter-spacing:.1em;margin-bottom:6px}
+.bov-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--rose);margin-bottom:40px}
+.bwrap{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center;margin-bottom:40px}
+.bring{position:absolute;border-radius:50%;border:1px solid rgba(200,188,220,.22);animation:bringpulse 7s ease-in-out infinite}
+.bring:nth-child(1){inset:0}
+.bring:nth-child(2){inset:-18px;animation-delay:-2.3s;opacity:.5}
+.bring:nth-child(3){inset:-36px;animation-delay:-4.6s;opacity:.22}
+@keyframes bringpulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.04);opacity:.6}}
+.bwrap.inhaling .bring{border-color:rgba(160,130,220,.5);animation:bringpulse-in 4s ease-in-out infinite}
+.bwrap.exhaling .bring{border-color:rgba(180,140,200,.35);animation:bringpulse-out 6s ease-in-out infinite}
+@keyframes bringpulse-in{0%{transform:scale(1);opacity:.2}100%{transform:scale(1.18);opacity:.7}}
+@keyframes bringpulse-out{0%{transform:scale(1.18);opacity:.7}100%{transform:scale(.88);opacity:.2}}
+.bcirc{
+  width:152px;height:152px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,#8060b0,#221840);
+  box-shadow:0 0 50px #7050a033;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;
+  transform:scale(1);
+  transition:transform 4s cubic-bezier(.4,0,.55,1), box-shadow 4s ease;
+}
+.bcirc.bgrow{
+  transform:scale(1.35);
+  box-shadow:0 0 90px #a080dd88, 0 0 140px #8060cc33;
+  transition:transform 4s cubic-bezier(.2,0,.3,1), box-shadow 4s ease;
+}
+.bcirc.bshrink{
+  transform:scale(.72);
+  box-shadow:0 0 18px #40208822;
+  transition:transform 6s cubic-bezier(.6,0,.4,1), box-shadow 6s ease;
+}
+.bcirc.bhold{
+  transform:scale(1.35);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.blabel{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--lavender);line-height:1.4;text-align:center}
+.blabel small{font-family:'DM Sans',sans-serif;font-size:10.5px;color:var(--faint);display:block;margin-top:4px}
+.bmsg{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--dim);min-height:56px;line-height:1.5;max-width:280px;transition:opacity .9s ease;opacity:0}
+.bmsg.show{opacity:1}
+.bskip{margin-top:32px;font-size:13px;color:var(--faint);text-decoration:underline;text-underline-offset:4px;letter-spacing:.05em;cursor:pointer}
+
+/* === 2. LETTERS === */
+.letter-card{cursor:pointer;padding-left:26px;position:relative}
+.letter-card::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:linear-gradient(to bottom,var(--rose),var(--lavender))}
+.l-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:10px}
+.l-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--cream);margin-bottom:10px;line-height:1.35}
+.l-preview{font-size:14px;color:var(--dim);line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.l-hint{font-size:11px;color:var(--lav-dim);margin-top:12px;letter-spacing:.06em}
+
+/* === 3. TALES === */
+.tale-card{cursor:pointer}
+.tale-emoji{font-size:32px;display:block;margin-bottom:12px}
+.tale-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--cream);margin-bottom:8px}
+.tale-preview{font-size:14px;color:var(--dim);line-height:1.85}
+.tale-hint{font-size:11px;color:var(--lavender);margin-top:10px;letter-spacing:.06em}
+
+/* === 4. READ THIS WHEN === */
+.rtw{border-radius:var(--r);border:1px solid var(--border);background:var(--card);backdrop-filter:blur(14px);margin-bottom:10px;overflow:hidden}
+.rtw-head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer}
+.rtw-ico{font-size:20px;flex-shrink:0}
+.rtw-lbl{flex:1;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--cream);line-height:1.3}
+.rtw-chev{font-size:16px;color:var(--faint);transition:transform .35s cubic-bezier(.4,0,.2,1);flex-shrink:0}
+.rtw.open .rtw-chev{transform:rotate(180deg)}
+.rtw-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
+.rtw-inner{padding:2px 20px 22px;font-size:15px;color:var(--dim);line-height:2}
+.rtw-inner p{margin-bottom:14px}
+.rtw-inner p:last-child{margin-bottom:0}
+
+/* === 5. VOICE NOTES === */
+.vcard{display:flex;align-items:center;gap:16px}
+.vplay{flex-shrink:0;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--rose-deep),var(--rose));box-shadow:0 4px 24px rgba(200,120,140,.25);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .15s,box-shadow .25s}
+.vplay:active{transform:scale(.9)}
+.vplay.playing{animation:vplaypulse 2s ease-in-out infinite}
+@keyframes vplaypulse{0%,100%{box-shadow:0 0 0 0 rgba(200,120,140,.3)}50%{box-shadow:0 0 0 14px rgba(200,120,140,0)}}
+.vinfo{flex:1;min-width:0}
+.vtitle{font-size:15px;color:var(--text);margin-bottom:3px}
+.vdur{font-size:12px;color:var(--faint)}
+.vwave{display:flex;align-items:center;gap:3px;height:22px;margin-top:8px}
+.vwave span{display:block;width:3px;border-radius:3px;background:var(--dusk2);transition:background .4s}
+.vcard.playing .vwave span{background:var(--rose);animation:waveani 1.3s ease-in-out infinite}
+.vwave span:nth-child(1){height:6px;animation-delay:.00s}
+.vwave span:nth-child(2){height:14px;animation-delay:.10s}
+.vwave span:nth-child(3){height:22px;animation-delay:.20s}
+.vwave span:nth-child(4){height:10px;animation-delay:.30s}
+.vwave span:nth-child(5){height:17px;animation-delay:.40s}
+.vwave span:nth-child(6){height:8px;animation-delay:.50s}
+.vwave span:nth-child(7){height:19px;animation-delay:.60s}
+.vwave span:nth-child(8){height:11px;animation-delay:.70s}
+.vwave span:nth-child(9){height:15px;animation-delay:.80s}
+.vwave span:nth-child(10){height:7px;animation-delay:.90s}
+.vwave span:nth-child(11){height:13px;animation-delay:1.00s}
+.vwave span:nth-child(12){height:9px;animation-delay:1.10s}
+@keyframes waveani{0%,100%{transform:scaleY(.35);opacity:.6}50%{transform:scaleY(1);opacity:1}}
+.vprog{width:100%;height:3px;background:var(--dusk2);border-radius:2px;margin-top:8px;cursor:pointer;overflow:hidden}
+.vprogbar{height:100%;background:linear-gradient(to right,var(--rose-deep),var(--rose));border-radius:2px;width:0%;transition:width .5s linear}
+.vplaceholder{font-size:12px;color:var(--rose-deep);font-style:italic;margin-top:6px}
+
+/* === 6. SOUNDS === */
+.snd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.snd-btn{border-radius:var(--r);padding:18px 14px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;gap:8px;transition:background .25s,border-color .25s,transform .15s;cursor:pointer}
+.snd-btn:active{transform:scale(.95)}
+.snd-btn.on{background:rgba(100,55,110,.55);border-color:rgba(200,188,220,.35)}
+.snd-ico{font-size:28px}
+.snd-lbl{font-size:13px;color:var(--dim)}
+.snd-btn.on .snd-lbl{color:var(--cream)}
+.vol-row{display:flex;align-items:center;gap:14px;margin-top:16px}
+.vol-lbl{font-size:12px;color:var(--faint);white-space:nowrap}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--dusk2);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--rose);cursor:pointer;box-shadow:0 2px 8px rgba(200,120,140,.3)}
+
+/* === 7. TINY COMFORTS === */
+.comfort-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctile{border-radius:var(--rl);background:var(--card);border:1px solid var(--border);padding:28px 16px;text-align:center;cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(14px);transition:border-color .3s,transform .15s;user-select:none}
+.ctile:active{transform:scale(.92)}
+.ctile:hover{border-color:rgba(200,188,220,.28)}
+.ct-ico{font-size:36px;display:block;margin-bottom:10px}
+.ct-lbl{font-size:13px;color:var(--dim);line-height:1.4}
+.kiss-flash{position:absolute;inset:0;background:radial-gradient(circle,rgba(240,180,200,.55),transparent 70%);pointer-events:none;animation:kissanim .7s ease-out forwards}
+@keyframes kissanim{0%{opacity:1}100%{opacity:0}}
+
+/* FLOATIES */
+#floaties{position:fixed;inset:0;pointer-events:none;z-index:400;overflow:hidden}
+.floatie{position:absolute;bottom:-20px;animation:floatup 3.2s ease-out forwards;opacity:0}
+@keyframes floatup{0%{transform:translateY(0) scale(.5) rotate(-15deg);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) scale(1.1) rotate(20deg);opacity:0}}
+
+/* HUG GLOW */
+#hugglow{display:none;position:fixed;inset:0;z-index:350;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(190,110,140,.3),rgba(12,8,20,0) 72%);animation:hugpulse 2.8s ease-in-out}
+@keyframes hugpulse{0%{opacity:0}25%{opacity:1}75%{opacity:1}100%{opacity:0}}
+
+/* POPUP */
+#popup{display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(52,36,72,.95);border:1px solid rgba(200,188,220,.22);border-radius:var(--rl);padding:18px 26px;max-width:300px;width:calc(100% - 44px);text-align:center;z-index:600;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--cream);line-height:1.65;backdrop-filter:blur(18px);animation:popupin .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popupin{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* ENDING */
+.ending{margin-top:80px;text-align:center;padding:52px 24px 70px;background:radial-gradient(ellipse at 50% 0%,rgba(140,74,106,.18),transparent 72%);border-radius:var(--rl);border:1px solid var(--border)}
+.ending-moon{font-size:42px;display:block;margin-bottom:22px;animation:moonpulse 5s ease-in-out infinite}
+.ending-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,5vw,22px);font-style:italic;font-weight:300;color:var(--cream);line-height:1.75;margin-bottom:30px}
+.ending-name{font-size:14px;color:var(--rose);letter-spacing:.08em}
+.ending-heart{display:inline-block;font-size:28px;margin-top:22px;color:var(--rose);animation:heartbeat 2.2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.32)}28%{transform:scale(1)}42%{transform:scale(1.22)}}
+
+/* HIDDEN NOTES easter eggs */
+.hidden-note{position:fixed;cursor:pointer;user-select:none;font-size:18px;z-index:100;animation:floatgently 6s ease-in-out infinite alternate;opacity:.45;transition:opacity .3s}
+.hidden-note:hover{opacity:1}
+@keyframes floatgently{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="ld-moon">🌙</div>
+  <div class="ld-text">preparing something just for you…</div>
+  <div class="ld-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- BG -->
+<canvas id="cv"></canvas>
+<div class="orb oa"></div><div class="orb ob"></div><div class="orb oc"></div><div class="orb od"></div>
+
+<!-- FLOATIES -->
+<div id="floaties"></div>
+
+<!-- HUG -->
+<div id="hugglow"></div>
+
+<!-- POPUP -->
+<div id="popup" onclick="this.style.display='none'"></div>
+
+<!-- NAV DOTS -->
+<nav id="navdots">
+  <div class="nd on" onclick="goSec(0)"></div>
+  <div class="nd" onclick="goSec(1)"></div>
+  <div class="nd" onclick="goSec(2)"></div>
+  <div class="nd" onclick="goSec(3)"></div>
+  <div class="nd" onclick="goSec(4)"></div>
+  <div class="nd" onclick="goSec(5)"></div>
+  <div class="nd" onclick="goSec(6)"></div>
+  <div class="nd" onclick="goSec(7)"></div>
+</nav>
+
+<!-- ===================================================
+     BREATHE OVERLAY
+     =================================================== -->
+<div class="bov" id="bov">
+  <button class="bov-close" onclick="closeBreathe()">✕</button>
+  <div class="bov-mode" id="bovmode">breathe</div>
+  <div class="bov-title" id="bovtitle">Breathe With Me</div>
+  <div class="bwrap" id="bwrap">
+    <div class="bring"></div><div class="bring"></div><div class="bring"></div>
+    <div class="bcirc" id="bcirc" onclick="startBreatheCycle()">
+      <div class="blabel" id="blbl">tap to begin<small>take your time</small></div>
+    </div>
+  </div>
+  <div class="bmsg" id="bmsg"></div>
+  <div class="bskip" onclick="closeBreathe()">I feel better, thank you ✦</div>
+</div>
+
+<!-- ===================================================
+     LETTER OVERLAYS
+     =================================================== -->
+<div class="ov" id="lov1">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('lov1')">← back to you</div>
+    <!-- EDIT: Letter 1 title & body -->
+    <div class="ov-title">You don't have to earn love. You just have to be you.</div>
+    <div class="ov-body">
+      <p>I need you to know something, and I need you to really let it land: you do not have to do anything special to deserve my love. You don't have to be put-together, or brave, or okay. You don't have to achieve something first.</p>
+      <p>You already have it. All of it. Fully, and without conditions.</p>
+      <p>I know sometimes your mind tells you otherwise. That you should be doing more, feeling less, holding it together better. I know that voice can be so loud at night when everything is quiet. But that voice is not the truth.</p>
+      <p>The truth is: I chose you on a regular, unremarkable day. Not because you were perfect. Because you were you, and that was more than enough.</p>
+      <p>I am proud of you for getting through hard days. I am proud of you for being soft in a world that can be harsh. I am proud of you for feeling things deeply, even when it hurts. That sensitivity is not a flaw. It is one of the most beautiful things about you.</p>
+      <p>Rest now. You have earned the night.</p>
+      <div class="ov-sign">With everything I have, always.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="lov2">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('lov2')">← back to you</div>
+    <!-- EDIT: Letter 2 -->
+    <div class="ov-title">On the nights your thoughts won't quiet down</div>
+    <div class="ov-body">
+      <p>I know what it's like when your brain won't stop. When it replays things that already happened, and rehearses things that probably won't. When the dark of the room feels somehow louder than the day did.</p>
+      <p>You are not broken for this. You are human, and you feel things with your whole body, and sometimes the body doesn't know it's allowed to rest.</p>
+      <p>So let me tell it: you are allowed to rest now.</p>
+      <p>Whatever happened today is finished. Whatever tomorrow holds, it will arrive without your help tonight. You can set it all down. Not forever. Just for right now.</p>
+      <p>Imagine I'm there beside you. You don't have to talk. You don't have to explain anything. Just the warmth of someone who knows you completely and loves what they know.</p>
+      <p>The thoughts will slow. They always do. And when you wake up, something in the night will have sorted itself out without you having to carry it.</p>
+      <div class="ov-sign">I'm here. I'm always somewhere being yours.</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="lov3">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('lov3')">← back to you</div>
+    <!-- EDIT: Letter 3 -->
+    <div class="ov-title">How much you mean to me</div>
+    <div class="ov-body">
+      <p>There are things I don't always say out loud, not because I don't feel them, but because some things feel too big for ordinary moments. So let me write them here, where you can keep them.</p>
+      <p>You make ordinary life feel meaningful. You make me want to be more patient, more present, more kind. Not because you ask it of me, but because being around you makes me want to give my best.</p>
+      <p>I think about you in small moments. When something is funny. When something is beautiful. When something is hard and I wish I could show it to you. You have become the person I turn toward instinctively, in all directions.</p>
+      <p>I don't take that lightly. I don't take you lightly.</p>
+      <p>You are someone I choose, every day, on purpose. Not out of habit. Not out of inertia. Out of genuine, deliberate love.</p>
+      <p>Sleep knowing that. Let it settle into your bones like warmth.</p>
+      <div class="ov-sign">Yours, fully and on purpose.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     TALE OVERLAYS
+     =================================================== -->
+<div class="ov" id="tov1">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('tov1')">← back to stories</div>
+    <div class="ov-title">The Girl Who Kept Winter Outside Her Eyes</div>
+    <div class="ov-body">
+      <p>People who didn't know her said she was cold.</p>
+      <p>They said it because of the way she held herself  shoulders level, voice even, eyes that didn't give much away to those who hadn't earned the right to look inside them. She didn't laugh easily in crowds. She didn't fill silence with noise just to seem warmer. She simply existed, quietly, like a winter morning that most people walked past without stopping.</p>
+      <p>What they didn't know was what happened indoors.</p>
+      <p>Indoors  which meant: around the people she had decided to love  she was something else entirely. She remembered the small things: what they were worried about three Tuesdays ago, how they liked their tea, the exact way to fold their sadness up and hand it back to them in a more bearable shape. She left notes. She sat in comfortable silence and made it feel like company. She had a laugh she kept mostly for the people closest to her, and it was the kind of laugh that made a room feel like a home.</p>
+      <p>She had not always been understood. She had learned, early, that softness offered to the wrong people becomes something they wipe their feet on. So she had learned to keep it. Not to lose it  to keep it. The way you keep something precious: not locked away, but held carefully, and given only where it would be received with the same care it was given.</p>
+      <p>The ones she loved knew the truth of her. They knew that when she chose to be warm with someone, it meant more than a hundred easy warmths from someone who gave it to everyone. They knew that her stillness was not emptiness. That her quiet was not absence. That beneath the composed surface was a person of enormous feeling, enormous loyalty, enormous and deliberate love.</p>
+      <p>She moved through the world like a season people didn't know how to dress for  and maybe that was the point. Only the ones who paid attention, who looked closer, who stayed through the in-between weather  only they got to see the full thing.</p>
+      <p>And the full thing was extraordinary.</p>
+      <p>Warm like a house with all the lights on. Soft in the way of things that are strong enough not to pretend otherwise. The kind of person you feel safe falling asleep beside, because you know that even in her sleep, she is steady.</p>
+      <p>She never needed people to see it. But the right ones always did.</p>
+      <div class="ov-sign">you are that girl, my love 🌙</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="tov2">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('tov2')">← back to stories</div>
+    <div class="ov-title">The Two Travelers Who Always Found Each Other</div>
+    <div class="ov-body">
+      <p>In another universe, they were strangers on a train. They didn't speak. They only noticed each other in the way that people sometimes notice someone and feel a quiet certainty, as if some deeper part of them already knew.</p>
+      <p>In another universe, they were children in the same neighborhood who never formally met but always ended up at the same park, at the same time, watching the same sunset from different benches.</p>
+      <p>In another universe, they found each other on a night just like this one. Someone couldn't sleep. Someone said the right thing. The rest unfolded slowly and inevitably, like a song you've always known but are only now hearing played correctly.</p>
+      <p>The point is: in every universe where they both existed, something in the fabric of things arranged for them to cross paths. Not by accident. By something more patient and more precise than accident.</p>
+      <p>Some people are just meant to find each other. And once they do, there's no universe in which they aren't glad.</p>
+      <p>This is one of those stories. You are one of those people.</p>
+      <div class="ov-sign">sleep well, love. you found the right one 🌟</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="tov3">
+  <div class="ov-in">
+    <div class="ov-back" onclick="closeOv('tov3')">← back to stories</div>
+    <div class="ov-title">The Sleepy Ocean</div>
+    <div class="ov-body">
+      <p>There is an ocean at the edge of sleep. Most people don't know about it because you can only reach it with your eyes closed.</p>
+      <p>The water there is warm, the exact temperature of a bath drawn by someone who knows you well. The waves come in long and slow, like breathing, like someone enormous is resting nearby and you are small and safe in the rhythm of them.</p>
+      <p>The shore is soft. You don't need to walk anywhere. You can simply be there, sitting where the water meets the sand in a thin, retreating edge of foam.</p>
+      <p>Above, there are more stars than you can name. You don't try to name them. You just let them be there, doing what stars do, which is mostly just being beautiful and reliable and far away in a way that is comforting rather than lonely.</p>
+      <p>The ocean doesn't ask anything of you. It only offers its old, patient sound.</p>
+      <p>In. And out. In. And out.</p>
+      <p>Your own breath starts to match it without you trying. You are heavy and warm and the sand holds you exactly right. And then, so gently that you don't notice the transition, the ocean becomes a dream, and the dream is soft and full of good things.</p>
+      <div class="ov-sign">sweet dreams, my love 🌊</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================
+     PAGE
+     =================================================== -->
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero" id="sec0" data-s="0">
+    <span class="hero-moon">🌙</span>
+    <!-- EDIT: main title -->
+    <h1 class="hero-title">For the nights<br>you need me</h1>
+    <!-- EDIT: subtitle message -->
+    <p class="hero-sub">
+      This is a small piece of me,<br>
+      left here for you.<br>
+      Whenever the night feels too big,<br>
+      come here. I made this for you. 🤍
+    </p>
+    <div class="hero-scroll">scroll gently</div>
+  </section>
+
+  <!-- ── 1. BREATHE ── -->
+  <section class="sec reveal" id="sec1" data-s="1">
+    <div class="sec-tag">✦ breathe with me</div>
+    <h2 class="sec-h">Slow down, baby</h2>
+    <p class="sec-p">Whatever your heart is carrying right now, you don't have to hold it alone. Let's slow down together.</p>
+    <div class="calm-list">
+      <button class="calm-btn" onclick="openBreathe('breathe','Breathe With Me')">
+        <span class="cb-ico">🫧</span>
+        <span class="cb-wrap">
+          <span class="cb-title">Breathe with me</span>
+          <span class="cb-sub">a gentle breathing exercise</span>
+        </span>
+      </button>
+      <button class="calm-btn" onclick="openBreathe('slow','Slow Down, Baby')">
+        <span class="cb-ico">🌊</span>
+        <span class="cb-wrap">
+          <span class="cb-title">Slow down, baby</span>
+          <span class="cb-sub">for when everything feels too fast</span>
+        </span>
+      </button>
+      <button class="calm-btn" onclick="openBreathe('safe','You\'re Safe Here')">
+        <span class="cb-ico">🕯️</span>
+        <span class="cb-wrap">
+          <span class="cb-title">You're safe here</span>
+          <span class="cb-sub">gentle words for anxious nights</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 2. LOVE LETTERS ── -->
+  <section class="sec reveal" id="sec2" data-s="2">
+    <div class="sec-tag">✦ letters from me</div>
+    <h2 class="sec-h">Things I wrote for you</h2>
+    <p class="sec-p">Read whichever one your heart needs tonight.</p>
+
+    <!-- EDIT: letter card titles & previews -->
+    <div class="card card-tap letter-card" onclick="openOv('lov1')">
+      <div class="l-eyebrow">Letter 01</div>
+      <div class="l-title">You don't have to earn love. You just have to be you.</div>
+      <div class="l-preview">I need you to know something, and I need you to really let it land: you do not have to do anything special to deserve my love. You don't have to be put-together, or brave, or okay…</div>
+      <div class="l-hint">tap to read ↗</div>
+    </div>
+
+    <div class="card card-tap letter-card" onclick="openOv('lov2')">
+      <div class="l-eyebrow">Letter 02</div>
+      <div class="l-title">On the nights your thoughts won't quiet down</div>
+      <div class="l-preview">I know what it's like when your brain won't stop. When it replays things that already happened, and rehearses things that probably won't…</div>
+      <div class="l-hint">tap to read ↗</div>
+    </div>
+
+    <div class="card card-tap letter-card" onclick="openOv('lov3')">
+      <div class="l-eyebrow">Letter 03</div>
+      <div class="l-title">How much you mean to me</div>
+      <div class="l-preview">There are things I don't always say out loud, not because I don't feel them, but because some things feel too big for ordinary moments. So let me write them here…</div>
+      <div class="l-hint">tap to read ↗</div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 3. FAIRY TALES ── -->
+  <section class="sec reveal" id="sec3" data-s="3">
+    <div class="sec-tag">✦ bedtime stories</div>
+    <h2 class="sec-h">Little tales to carry you</h2>
+    <p class="sec-p">Soft, dreamy stories for sleepy eyes.</p>
+
+    <div class="card card-tap tale-card" onclick="openOv('tov1')">
+      <span class="tale-emoji">🌕</span>
+      <div class="tale-title">The Girl Who Kept Winter Outside Her Eyes</div>
+      <div class="tale-preview">People who didn't know her said she was cold. What they didn't know was what happened indoors  around the people she had decided to love…</div>
+      <div class="tale-hint">read this story ↗</div>
+    </div>
+
+    <div class="card card-tap tale-card" onclick="openOv('tov2')">
+      <span class="tale-emoji">✨</span>
+      <div class="tale-title">The Two Travelers Who Always Found Each Other</div>
+      <div class="tale-preview">In another universe, they were strangers on a train. They didn't speak. But some part of them already knew…</div>
+      <div class="tale-hint">read this story ↗</div>
+    </div>
+
+    <div class="card card-tap tale-card" onclick="openOv('tov3')">
+      <span class="tale-emoji">🌊</span>
+      <div class="tale-title">The Sleepy Ocean</div>
+      <div class="tale-preview">There is an ocean at the edge of sleep. Most people don't know about it because you can only reach it with your eyes closed…</div>
+      <div class="tale-hint">read this story ↗</div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 4. READ THIS WHEN ── -->
+  <section class="sec reveal" id="sec4" data-s="4">
+    <div class="sec-tag">✦ notes for hard moments</div>
+    <h2 class="sec-h">Read this when…</h2>
+    <p class="sec-p">Open whichever one finds you tonight.</p>
+
+    <!-- EDIT: accordion notes -->
+    <div class="rtw" id="rtw1">
+      <div class="rtw-head" onclick="toggleRTW('rtw1')">
+        <span class="rtw-ico">🌙</span>
+        <span class="rtw-lbl">…you can't sleep</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw1b">
+        <div class="rtw-inner">
+          <p>The night is not your enemy. It just feels that way sometimes.</p>
+          <p>You don't have to fall asleep right now. You just have to be comfortable. Let the goal shift from "falling asleep" to "resting here, softly, without expectation." Your body knows what to do. Let it.</p>
+          <p>I am somewhere in the world, and I am yours, and that is true whether you're asleep or awake. You carry that with you wherever you go, including here, at this hour, in this soft darkness.</p>
+          <p>Close your eyes if it feels okay. Or leave them open and watch the dark. Either way, you are held.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtw" id="rtw2">
+      <div class="rtw-head" onclick="toggleRTW('rtw2')">
+        <span class="rtw-ico">💭</span>
+        <span class="rtw-lbl">…you miss me</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw2b">
+        <div class="rtw-inner">
+          <p>Missing someone is love with nowhere to go in the moment. It is not a lack. It is proof of something real and good.</p>
+          <p>I miss you too, in the way I always do, which is quietly and often and in the middle of things that have nothing to do with you at all.</p>
+          <p>We are not so far apart. Think of it this way: wherever I am right now, there is a version of me thinking of you. That is always, reliably, true.</p>
+          <p>Let the missing be soft. Let it feel like what it is: love, alive, traveling toward you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtw" id="rtw3">
+      <div class="rtw-head" onclick="toggleRTW('rtw3')">
+        <span class="rtw-ico">🫀</span>
+        <span class="rtw-lbl">…you feel anxious</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw3b">
+        <div class="rtw-inner">
+          <p>You are safe. Right now, in this moment, you are physically safe, and you are loved, and nothing catastrophic is happening, even if your nervous system is reporting otherwise.</p>
+          <p>Anxiety lies. It tells you the future is dangerous. But the future isn't here yet. The only thing that is here is right now, and right now you are lying down in a warm room, breathing.</p>
+          <p>Try this: name five things you can feel. The weight of your body. The fabric under your hands. The temperature of the air. One breath in. One breath out.</p>
+          <p>I know this feeling is hard. I also know it passes. You will come through this too, and I'll be here the whole time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtw" id="rtw4">
+      <div class="rtw-head" onclick="toggleRTW('rtw4')">
+        <span class="rtw-ico">🌸</span>
+        <span class="rtw-lbl">…you doubt yourself</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw4b">
+        <div class="rtw-inner">
+          <p>Whatever the doubt is saying tonight, I want to offer you a different version of the story.</p>
+          <p>You are capable. You have figured out things that seemed unfigurable. You have survived days that felt unsurvivable. That is not luck. That is you.</p>
+          <p>You are kind in a way that costs you something, and you give it anyway. You are perceptive. You are someone people are lucky to know.</p>
+          <p>I see you clearly. Not the worried, tired, doubting version you feel like tonight. The real you, which is whole and worthy and already more than enough.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtw" id="rtw5">
+      <div class="rtw-head" onclick="toggleRTW('rtw5')">
+        <span class="rtw-ico">🌧️</span>
+        <span class="rtw-lbl">…life feels heavy</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw5b">
+        <div class="rtw-inner">
+          <p>Heavy is allowed. You don't have to pretend it's lighter than it is.</p>
+          <p>Some seasons are hard. Some weeks ask too much. Some days you give everything you have and it still doesn't feel like enough. That is real, and it is hard, and I am not going to tell you it isn't.</p>
+          <p>What I will tell you is this: you are not carrying it alone. Even on the nights we're apart, I carry a piece of it with you. That's what loving someone means.</p>
+          <p>Rest as much as you can. Even tired, even heavy, you are so loved. The weight will shift. Things do. And I will be here through all of it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtw" id="rtw6">
+      <div class="rtw-head" onclick="toggleRTW('rtw6')">
+        <span class="rtw-ico">🤍</span>
+        <span class="rtw-lbl">…you need reassurance</span>
+        <span class="rtw-chev">⌄</span>
+      </div>
+      <div class="rtw-body" id="rtw6b">
+        <div class="rtw-inner">
+          <p>Yes. Still. Always.</p>
+          <p>I am not going anywhere. What I feel for you is not fragile. It does not depend on your mood or your productivity or whether you were your best self today. It is simply there, underneath everything, reliable as the ground.</p>
+          <p>You are wanted. You are chosen. You are someone I look forward to, even on the ordinary days, especially on the ordinary days.</p>
+          <p>You don't need to earn this back. You never lost it. It was never in question.</p>
+          <p>Sleep knowing that. Let it be a warm and steady thing beneath you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 5. VOICE NOTES ── -->
+  <section class="sec reveal" id="sec5" data-s="5">
+    <div class="sec-tag">✦ hear my voice</div>
+    <h2 class="sec-h">I recorded these for you</h2>
+    <p class="sec-p">Close your eyes and just listen.</p>
+
+    <!-- EDIT: Replace src="" with your audio file path e.g. src="voice1.mp3" -->
+    <!-- Voice note 1 -->
+    <div class="card vcard" id="vc1">
+      <button class="vplay" id="vbtn1" onclick="toggleVoice(1)" aria-label="play">▶</button>
+      <div class="vinfo">
+        <div class="vtitle">Goodnight, my love</div><!-- EDIT label -->
+        <div class="vdur" id="vdur1">0:00</div>
+        <div class="vwave">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="vprog" onclick="seekVoice(event,1)"><div class="vprogbar" id="vpb1"></div></div>
+      </div>
+      <audio id="vaud1" src="" preload="none"></audio><!-- EDIT src -->
+    </div>
+
+    <!-- Voice note 2 -->
+    <div class="card vcard" id="vc2">
+      <button class="vplay" id="vbtn2" onclick="toggleVoice(2)" aria-label="play">▶</button>
+      <div class="vinfo">
+        <div class="vtitle">You're my favourite thing</div><!-- EDIT label -->
+        <div class="vdur" id="vdur2">0:00</div>
+        <div class="vwave">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="vprog" onclick="seekVoice(event,2)"><div class="vprogbar" id="vpb2"></div></div>
+      </div>
+      <audio id="vaud2" src="" preload="none"></audio><!-- EDIT src -->
+    </div>
+
+    <!-- Voice note 3 -->
+    <div class="card vcard" id="vc3">
+      <button class="vplay" id="vbtn3" onclick="toggleVoice(3)" aria-label="play">▶</button>
+      <div class="vinfo">
+        <div class="vtitle">I'm always with you</div><!-- EDIT label -->
+        <div class="vdur" id="vdur3">0:00</div>
+        <div class="vwave">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="vprog" onclick="seekVoice(event,3)"><div class="vprogbar" id="vpb3"></div></div>
+      </div>
+      <audio id="vaud3" src="" preload="none"></audio><!-- EDIT src -->
+    </div>
+    <p style="font-size:12px;color:var(--faint);text-align:center;margin-top:4px;font-style:italic">Add your voice files by editing the src="" in the HTML 🎙</p>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 6. SOUNDS ── -->
+  <section class="sec reveal" id="sec6" data-s="6">
+    <div class="sec-tag">✦ ambient sounds</div>
+    <h2 class="sec-h">A little background for you</h2>
+    <p class="sec-p">Pick a sound to soften the night around you.</p>
+
+    <div class="card">
+      <div class="snd-grid">
+        <button class="snd-btn" id="sb-rain" onclick="toggleSnd('rain')">
+          <span class="snd-ico">🌧️</span><span class="snd-lbl">Rain</span>
+        </button>
+        <button class="snd-btn" id="sb-ocean" onclick="toggleSnd('ocean')">
+          <span class="snd-ico">🌊</span><span class="snd-lbl">Ocean</span>
+        </button>
+        <button class="snd-btn" id="sb-fire" onclick="toggleSnd('fire')">
+          <span class="snd-ico">🕯️</span><span class="snd-lbl">Fireplace</span>
+        </button>
+        <button class="snd-btn" id="sb-night" onclick="toggleSnd('night')">
+          <span class="snd-ico">🦗</span><span class="snd-lbl">Night</span>
+        </button>
+      </div>
+      <div class="vol-row">
+        <span class="vol-lbl">🔈 volume</span>
+        <input type="range" min="0" max="100" value="40" id="volslider" oninput="setVol(this.value)" aria-label="volume"/>
+        <span class="vol-lbl">🔊</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- ── 7. TINY COMFORTS ── -->
+  <section class="sec reveal" id="sec7" data-s="7">
+    <div class="sec-tag">✦ little comforts</div>
+    <h2 class="sec-h">Just for you</h2>
+    <p class="sec-p">Small soft moments, whenever you need them.</p>
+
+    <div class="comfort-grid">
+      <div class="ctile" onclick="releaseHearts()">
+        <span class="ct-ico">🫶</span>
+        <span class="ct-lbl">Send me love</span>
+      </div>
+      <div class="ctile" onclick="doHug()">
+        <span class="ct-ico">🤗</span>
+        <span class="ct-lbl">Hug me</span>
+      </div>
+      <div class="ctile" onclick="showSurprise()">
+        <span class="ct-ico">💌</span>
+        <span class="ct-lbl">Surprise message</span>
+      </div>
+      <div class="ctile" id="kissTile" onclick="doKiss()">
+        <span class="ct-ico">💋</span>
+        <span class="ct-lbl">Goodnight kiss</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDING -->
+  <div class="ending reveal">
+    <span class="ending-moon">🌙</span>
+    <!-- EDIT: closing message -->
+    <div class="ending-quote">
+      "No matter how difficult<br>the night feels,<br><br>
+      you never have to go<br>through it alone.<br><br>
+      Somewhere, someone loves you<br>very deeply.<br><br>
+      And that someone is me."
+    </div>
+    <!-- EDIT: your name / sign-off -->
+    <div class="ending-name">always yours</div>
+    <div class="ending-heart">♥</div>
+  </div>
+
+</div><!-- .page -->
+
+<!-- HIDDEN EASTER EGG NOTES (floating around the page) -->
+<!-- EDIT: position and messages -->
+<div class="hidden-note" style="bottom:18%;left:4%" onclick="showPopup('You are more loved than you know 🌙')">🌟</div>
+<div class="hidden-note" style="top:32%;right:3%;animation-delay:-2s" onclick="showPopup('I think about you all the time ✨')">🌸</div>
+<div class="hidden-note" style="top:62%;left:2%;animation-delay:-4s" onclick="showPopup('You make everything better just by existing 🤍')">💫</div>
+
+<script>
+/* =============================================
+   LOADING SCREEN
+   ============================================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading').classList.add('gone');
+  }, 1800);
+});
+
+/* =============================================
+   STAR + FIREFLY CANVAS
+   ============================================= */
+(function(){
+  const c = document.getElementById('cv');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [], flies = [];
+
+  function resize() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+
+  function init() {
+    stars = []; flies = [];
+    const sc = Math.floor(W * H / 4200);
+    for (let i = 0; i < sc; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.0 + 0.15,
+        a: Math.random() * 0.5 + 0.08,
+        ts: Math.random() * 0.005 + 0.002,
+        to: Math.random() * Math.PI * 2,
+        dx: (Math.random() - 0.5) * 0.07,
+        dy: (Math.random() - 0.5) * 0.07
+      });
+    }
+    const fc = Math.floor(W * H / 15000);
+    for (let i = 0; i < fc; i++) {
+      flies.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 2.2 + 0.8,
+        a: Math.random() * 0.45 + 0.1,
+        ts: Math.random() * 0.012 + 0.003,
+        to: Math.random() * Math.PI * 2,
+        dx: (Math.random() - 0.5) * 0.55,
+        dy: (Math.random() - 0.5) * 0.55
+      });
+    }
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += 0.016;
+    // stars
+    stars.forEach(s => {
+      const a = s.a * (0.5 + 0.5 * Math.sin(t * s.ts * 60 + s.to));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,245,240,${a})`;
+      ctx.fill();
+      s.x += s.dx; s.y += s.dy;
+      if (s.x < 0) s.x = W; if (s.x > W) s.x = 0;
+      if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
+    });
+    // fireflies
+    flies.forEach(f => {
+      const a = f.a * (0.3 + 0.7 * Math.sin(t * f.ts * 60 + f.to));
+      const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4);
+      g.addColorStop(0, `rgba(232,201,138,${a})`);
+      g.addColorStop(1, 'rgba(232,201,138,0)');
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r * 4, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      f.x += f.dx; f.y += f.dy;
+      if (f.x < 0) f.x = W; if (f.x > W) f.x = 0;
+      if (f.y < 0) f.y = H; if (f.y > H) f.y = 0;
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize(); init(); draw();
+  window.addEventListener('resize', () => { resize(); init(); });
+})();
+
+/* =============================================
+   SCROLL REVEAL + NAV DOTS
+   ============================================= */
+const secEls = [0,1,2,3,4,5,6,7].map(i => document.getElementById('sec'+i)).filter(Boolean);
+const dots = document.querySelectorAll('.nd');
+
+function goSec(i) {
+  const el = document.getElementById('sec'+i);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function onScroll() {
+  // reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) {
+      el.classList.add('vis');
+    }
+  });
+  // nav dots
+  let active = 0;
+  secEls.forEach((el, i) => {
+    if (el && el.getBoundingClientRect().top < window.innerHeight * 0.55) active = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('on', i === active));
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* =============================================
+   OVERLAY HELPERS
+   ============================================= */
+function openOv(id) {
+  document.getElementById(id).classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeOv(id) {
+  document.getElementById(id).classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* =============================================
+   BREATHE OVERLAY
+   ============================================= */
+/* EDIT: messages for each mode */
+const breatheModes = {
+  breathe: {
+    title: 'Breathe With Me',
+    subtitle: 'tap the circle to start',
+    msgs: ["you're okay", "one breath at a time", "you don't have to carry everything right now", "I'm here with you", "just breathe, love", "let your body be heavy", "you are safe", "that's it. just like that."]
+  },
+  slow: {
+    title: 'Slow Down, Baby',
+    subtitle: 'nothing is urgent right now',
+    msgs: ["slower now", "nothing urgent right now", "let your shoulders drop", "the world can wait", "you're allowed to rest", "just this breath", "and this one", "so good. keep going."]
+  },
+  safe: {
+    title: "You're Safe Here",
+    subtitle: 'this space is only for you',
+    msgs: ["you are safe", "nothing can touch you here", "you are held", "this moment is yours", "soft and protected", "loved, deeply", "no rush. no pressure.", "you're okay. I promise."]
+  }
+};
+
+let bMode = 'breathe', bRunning = false, bMsgIdx = 0, bTimer = null, bCountTimer = null;
+
+function openBreathe(mode, title) {
+  bMode = mode;
+  bRunning = false;
+  bMsgIdx = 0;
+  clearTimeout(bTimer);
+  clearInterval(bCountTimer);
+
+  const m = breatheModes[mode];
+  document.getElementById('bovmode').textContent = '';
+  document.getElementById('bovtitle').textContent = m.title;
+  document.getElementById('blbl').innerHTML = 'tap to begin<small>' + m.subtitle + '</small>';
+
+  const msg = document.getElementById('bmsg');
+  msg.textContent = ''; msg.classList.remove('show');
+
+  const circ = document.getElementById('bcirc');
+  // Force reset transition by removing all state classes
+  circ.className = 'bcirc';
+
+  const wrap = document.getElementById('bwrap');
+  wrap.classList.remove('inhaling','exhaling');
+
+  document.getElementById('bov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+
+  // Re-attach click for fresh start
+  circ.onclick = function() { if (!bRunning) { bRunning = true; circ.onclick = null; runCycle(); } };
+}
+
+function closeBreathe() {
+  clearTimeout(bTimer);
+  clearInterval(bCountTimer);
+  bRunning = false;
+
+  const circ = document.getElementById('bcirc');
+  circ.className = 'bcirc';
+  circ.onclick = null;
+
+  document.getElementById('bwrap').classList.remove('inhaling','exhaling');
+  document.getElementById('bmsg').classList.remove('show');
+  document.getElementById('bov').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function showBMsg(text) {
+  const el = document.getElementById('bmsg');
+  el.classList.remove('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => {
+    el.textContent = text;
+    el.classList.add('show');
+  }, 300);
+}
+
+function setPhaseLabel(html) {
+  document.getElementById('blbl').innerHTML = html;
+}
+
+function runCycle() {
+  if (!bRunning) return;
+  const circ = document.getElementById('bcirc');
+  const wrap = document.getElementById('bwrap');
+  const msgs = breatheModes[bMode].msgs;
+
+  // ── INHALE (4s) ──
+  wrap.classList.remove('exhaling');
+  wrap.classList.add('inhaling');
+  // Momentarily reset to scale(1) before expanding
+  circ.className = 'bcirc';
+  void circ.offsetWidth; // force reflow so transition fires fresh
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      circ.className = 'bcirc bgrow';
+    });
+  });
+
+  setPhaseLabel('breathe in<small>4 counts</small>');
+  showBMsg(msgs[bMsgIdx++ % msgs.length]);
+
+  let count = 4;
+  clearInterval(bCountTimer);
+  bCountTimer = setInterval(() => {
+    count--;
+    if (count > 0) setPhaseLabel('breathe in<small>' + count + '</small>');
+    else clearInterval(bCountTimer);
+  }, 1000);
+
+  bTimer = setTimeout(() => {
+    if (!bRunning) return;
+
+    // ── HOLD (2s) ──
+    clearInterval(bCountTimer);
+    wrap.classList.remove('inhaling','exhaling');
+    circ.className = 'bcirc bhold';
+    setPhaseLabel('hold<small>gently</small>');
+    showBMsg(msgs[bMsgIdx++ % msgs.length]);
+
+    bTimer = setTimeout(() => {
+      if (!bRunning) return;
+
+      // ── EXHALE (6s) ──
+      wrap.classList.add('exhaling');
+      circ.className = 'bcirc bhold'; // keep scale while we reflow
+      void circ.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          circ.className = 'bcirc bshrink';
+        });
+      });
+
+      setPhaseLabel('breathe out<small>6 counts</small>');
+      showBMsg(msgs[bMsgIdx++ % msgs.length]);
+
+      let exCount = 6;
+      clearInterval(bCountTimer);
+      bCountTimer = setInterval(() => {
+        exCount--;
+        if (exCount > 0) setPhaseLabel('breathe out<small>' + exCount + '</small>');
+        else clearInterval(bCountTimer);
+      }, 1000);
+
+      bTimer = setTimeout(() => {
+        if (!bRunning) return;
+        clearInterval(bCountTimer);
+        wrap.classList.remove('inhaling','exhaling');
+
+        // Brief pause then auto-loop
+        showBMsg(msgs[bMsgIdx++ % msgs.length]);
+        setPhaseLabel('rest<small>starting again soon…</small>');
+
+        bTimer = setTimeout(() => {
+          if (bRunning) runCycle();
+        }, 2000);
+
+      }, 6000);
+    }, 2000);
+  }, 4000);
+}
+
+/* Legacy alias kept for the HTML onclick */
+function startBreatheCycle() {
+  if (!bRunning) { bRunning = true; runCycle(); }
+}
+
+/* =============================================
+   READ THIS WHEN accordion
+   ============================================= */
+function toggleRTW(id) {
+  const item = document.getElementById(id);
+  const body = document.getElementById(id + 'b');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.rtw').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.rtw-body').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+/* =============================================
+   VOICE NOTES PLAYER
+   ============================================= */
+let curVoice = null;
+let progIntervals = {};
+
+function fmtTime(s) {
+  if (isNaN(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+function toggleVoice(n) {
+  const audio = document.getElementById('vaud' + n);
+  const card = document.getElementById('vc' + n);
+  const btn = document.getElementById('vbtn' + n);
+  const dur = document.getElementById('vdur' + n);
+
+  // No src  show placeholder
+  if (!audio.src || audio.src === window.location.href || audio.src.endsWith('//')) {
+    dur.textContent = 'add audio file to hear 🎙';
+    dur.style.color = 'var(--rose-deep)';
+    setTimeout(() => { dur.textContent = '0:00'; dur.style.color = ''; }, 2500);
+    return;
+  }
+
+  // Stop any other playing
+  if (curVoice && curVoice !== n) {
+    const prevAudio = document.getElementById('vaud' + curVoice);
+    prevAudio.pause(); prevAudio.currentTime = 0;
+    document.getElementById('vc' + curVoice).classList.remove('playing');
+    document.getElementById('vbtn' + curVoice).classList.remove('playing');
+    document.getElementById('vbtn' + curVoice).textContent = '▶';
+    document.getElementById('vpb' + curVoice).style.width = '0%';
+    clearInterval(progIntervals[curVoice]);
+    curVoice = null;
+  }
+
+  if (audio.paused) {
+    audio.play();
+    card.classList.add('playing');
+    btn.classList.add('playing');
+    btn.textContent = '⏸';
+    curVoice = n;
+
+    audio.addEventListener('loadedmetadata', () => {
+      dur.textContent = '0:00 / ' + fmtTime(audio.duration);
+    }, { once: true });
+
+    progIntervals[n] = setInterval(() => {
+      if (!audio.paused && audio.duration) {
+        document.getElementById('vpb' + n).style.width = (audio.currentTime / audio.duration * 100) + '%';
+        dur.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+      }
+    }, 500);
+
+    audio.onended = () => {
+      card.classList.remove('playing');
+      btn.classList.remove('playing');
+      btn.textContent = '▶';
+      document.getElementById('vpb' + n).style.width = '0%';
+      dur.textContent = fmtTime(audio.duration);
+      clearInterval(progIntervals[n]);
+      curVoice = null;
+    };
+  } else {
+    audio.pause();
+    card.classList.remove('playing');
+    btn.classList.remove('playing');
+    btn.textContent = '▶';
+    clearInterval(progIntervals[n]);
+    curVoice = null;
+  }
+}
+
+function seekVoice(e, n) {
+  const audio = document.getElementById('vaud' + n);
+  if (!audio.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = pct * audio.duration;
+  document.getElementById('vpb' + n).style.width = (pct * 100) + '%';
+}
+
+/* =============================================
+   WEB AUDIO AMBIENT SOUNDS
+   ============================================= */
+let actx = null, masterGain = null, sndNodes = {}, curSnd = null;
+
+function getCtx() {
+  if (!actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = actx.createGain();
+    masterGain.gain.value = 0.4;
+    masterGain.connect(actx.destination);
+  }
+  return actx;
+}
+
+function makeNoise(ctx, dest, opts) {
+  // Use AudioWorklet fallback: ScriptProcessor for broad compatibility
+  const buf = ctx.createBuffer(2, ctx.sampleRate * 3, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    let prev = 0;
+    for (let i = 0; i < d.length; i++) {
+      const w = Math.random() * 2 - 1;
+      prev = prev * (opts.smooth || 0) + w * (1 - (opts.smooth || 0));
+      d[i] = prev * (opts.amp || 0.3);
+    }
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf; src.loop = true;
+  const lpf = ctx.createBiquadFilter();
+  lpf.type = 'lowpass'; lpf.frequency.value = opts.freq || 1000;
+  src.connect(lpf); lpf.connect(dest);
+  src.start();
+  return { src, lpf };
+}
+
+function makeRain(ctx, dest) {
+  // Layer light noise (rain) + low rumble
+  const light = makeNoise(ctx, dest, { smooth: 0.1, amp: 0.25, freq: 4000 });
+  const heavy = makeNoise(ctx, dest, { smooth: 0.6, amp: 0.12, freq: 400 });
+  return { parts: [light, heavy] };
+}
+
+function makeOcean(ctx, dest) {
+  const parts = [];
+  for (let w = 0; w < 5; w++) {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 6, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const g = ctx.createGain(); g.gain.value = 0.06 + Math.random() * 0.04;
+    const lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 200 + w * 90;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.1 + w * 0.04;
+    const lg = ctx.createGain(); lg.gain.value = 0.05;
+    lfo.connect(lg); lg.connect(g.gain);
+    src.connect(lpf); lpf.connect(g); g.connect(dest);
+    src.start(); lfo.start();
+    parts.push({ src, lfo, g, lpf });
+  }
+  return { parts };
+}
+
+function makeFire(ctx, dest) {
+  // Soft crackling: heavy smoothed noise
+  const crackle = makeNoise(ctx, dest, { smooth: 0.88, amp: 0.4, freq: 700 });
+  const rumble = makeNoise(ctx, dest, { smooth: 0.96, amp: 0.15, freq: 200 });
+  return { parts: [crackle, rumble] };
+}
+
+function makeNight(ctx, dest) {
+  // Cricket-like: sine oscillators at slightly detuned frequencies
+  const oscs = [];
+  [2800, 2860, 3100, 3200].forEach((f, i) => {
+    const osc = ctx.createOscillator(); osc.type = 'sine'; osc.frequency.value = f;
+    const g = ctx.createGain(); g.gain.value = 0.008 - i * 0.001;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 15 + i * 3;
+    const lg = ctx.createGain(); lg.gain.value = 0.007;
+    lfo.connect(lg); lg.connect(g.gain);
+    osc.connect(g); g.connect(dest); osc.start(); lfo.start();
+    oscs.push({ osc, lfo });
+  });
+  // add low ambient noise
+  const amb = makeNoise(ctx, dest, { smooth: 0.7, amp: 0.06, freq: 300 });
+  return { oscs, parts: [amb] };
+}
+
+function stopSnd() {
+  if (!curSnd) return;
+  const n = sndNodes[curSnd];
+  if (n) {
+    try {
+      if (n.parts) n.parts.forEach(p => {
+        try { if (p.src) p.src.stop(); } catch(e){}
+        try { if (p.lpf) p.lpf.disconnect(); } catch(e){}
+        try { if (p.lfo) p.lfo.stop(); } catch(e){}
+      });
+      if (n.oscs) n.oscs.forEach(o => {
+        try { o.osc.stop(); o.lfo.stop(); } catch(e){}
+      });
+    } catch(e){}
+  }
+  document.querySelectorAll('.snd-btn').forEach(b => b.classList.remove('on'));
+  curSnd = null;
+}
+
+function toggleSnd(type) {
+  if (curSnd === type) { stopSnd(); return; }
+  stopSnd();
+  const ctx = getCtx();
+  if (ctx.state === 'suspended') ctx.resume();
+  let n;
+  if (type === 'rain')  n = makeRain(ctx, masterGain);
+  if (type === 'ocean') n = makeOcean(ctx, masterGain);
+  if (type === 'fire')  n = makeFire(ctx, masterGain);
+  if (type === 'night') n = makeNight(ctx, masterGain);
+  sndNodes[type] = n;
+  curSnd = type;
+  document.getElementById('sb-' + type).classList.add('on');
+}
+
+function setVol(v) {
+  if (masterGain) masterGain.gain.linearRampToValueAtTime(v / 100, actx.currentTime + 0.1);
+}
+
+/* =============================================
+   TINY COMFORTS
+   ============================================= */
+const EMOJIS = ['🤍','🌸','✨','💕','🌙','⭐','💗','🌷','🫧','💫'];
+
+function releaseHearts() {
+  const cont = document.getElementById('floaties');
+  for (let i = 0; i < 14; i++) {
+    setTimeout(() => {
+      const f = document.createElement('div');
+      f.className = 'floatie';
+      f.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      f.style.left = (5 + Math.random() * 88) + '%';
+      f.style.fontSize = (15 + Math.random() * 16) + 'px';
+      f.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      f.style.animationDelay = (Math.random() * 0.4) + 's';
+      cont.appendChild(f);
+      setTimeout(() => f.remove(), 4200);
+    }, i * 90);
+  }
+}
+
+function doHug() {
+  const g = document.getElementById('hugglow');
+  g.style.display = 'block';
+  void g.offsetWidth;
+  g.style.animationPlayState = 'running';
+  setTimeout(() => { g.style.display = 'none'; }, 2900);
+  showPopup('you are so loved right now 🤍');
+}
+
+/* EDIT: surprise messages array */
+const surprises = [
+  'You are so deeply loved, even in this quiet moment.',
+  "I'm somewhere thinking of you right now. I always am.",
+  'You did well today. Whatever it felt like.',
+  'You are safe. You are held. You are mine.',
+  'Even your tired is beautiful to me.',
+  "One day we'll laugh about the nights that felt too long.",
+  'You make my ordinary life feel like something to treasure.',
+  "Rest now. You've earned it, love.",
+  "The best part of any day is knowing it'll end with you.",
+  'I chose you. I keep choosing you. I always will.',
+  "You're my favourite kind of wonderful.",
+  "You're doing better than you think.",
+  "I see you. All of you. And I love everything I see.",
+];
+let lastSurp = -1, popTimeout = null;
+
+function showPopup(msg) {
+  const el = document.getElementById('popup');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(popTimeout);
+  popTimeout = setTimeout(() => { el.style.display = 'none'; }, 4200);
+}
+
+function showSurprise() {
+  let idx;
+  do { idx = Math.floor(Math.random() * surprises.length); } while (idx === lastSurp && surprises.length > 1);
+  lastSurp = idx;
+  showPopup(surprises[idx]);
+}
+
+function doKiss() {
+  const t = document.getElementById('kissTile');
+  const sp = document.createElement('div');
+  sp.className = 'kiss-flash';
+  t.appendChild(sp);
+  setTimeout(() => sp.remove(), 750);
+  releaseHearts();
+  setTimeout(() => showPopup('sweet dreams, my love 💋'), 350);
+}
+</script>
+</body>
+</html>
